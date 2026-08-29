@@ -3,15 +3,15 @@ module github.com/lucasshuan/b2c-ecommerce-api
 go 1.21.4
 
 require (
-	github.com/99designs/gqlgen v0.17.40
-	github.com/charmbracelet/log v0.3.0
-	github.com/dgrijalva/jwt-go v3.2.0+incompatible
-	github.com/gin-gonic/gin v1.9.1
-	github.com/spf13/viper v1.17.0
-	github.com/vektah/gqlparser/v2 v2.5.10
-	gorm.io/driver/mysql v1.5.2
-	gorm.io/driver/postgres v1.5.4
-	gorm.io/gorm v1.25.5
+	github.com/99designs/gqlgen v0.17.94
+	github.com/charmbracelet/log v1.0.0
+	github.com/golang-jwt/jwt/v5 v5.2.1
+	github.com/gin-gonic/gin v1.12.0
+	github.com/spf13/viper v1.21.0
+	github.com/vektah/gqlparser/v2 v2.5.36
+	gorm.io/driver/mysql v1.6.0
+	gorm.io/driver/postgres v1.6.2
+	gorm.io/gorm v1.31.2
 )
 
 require (
@@ -73,9 +73,9 @@ require (
 	github.com/sosodev/duration v1.1.0 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
 	github.com/ugorji/go/codec v1.2.11 // indirect
-	github.com/urfave/cli v1.22.14
+	github.com/urfave/cli v1.22.17
 	golang.org/x/arch v0.3.0 // indirect
-	golang.org/x/crypto v0.15.0
+	golang.org/x/crypto v0.55.0
 	golang.org/x/net v0.18.0 // indirect
 	golang.org/x/sys v0.14.0 // indirect
 	golang.org/x/text v0.14.0 // indirect
