@@ -1,0 +1,57 @@
+app = "b2c-ecommerce-api"
+primary_region = "lhr"  # London, change to your preferred region (sjc, iad, dfw, etc.)
+
+[build]
+  image = "b2c-ecommerce-api:latest"
+
+[env]
+  ENV = "production"
+  PORT = "8080"
+  DB_DRIVER = "postgres"
+
+[env.production]
+  # These will be set via fly secrets
+  # DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = true
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+[http_service.checks]
+  enabled = true
+  interval = 30000  # milliseconds
+  timeout = 5000
+  grace_period = "5s"
+  method = "get"
+  path = "/health"
+  protocol = "http"
+  tls_skip_verify = false
+  http_success_codes = [200, 301, 302]
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 8080
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    type = "requests"
+    hard_limit = 1000
+    soft_limit = 800
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 256
