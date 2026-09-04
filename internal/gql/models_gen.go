@@ -3,6 +3,7 @@
 package gql
 
 import (
+	"bytes"
 	"fmt"
 	"io"
 	"strconv"
@@ -67,6 +68,10 @@ type LoginInput struct {
 	Password string `json:"password"`
 }
 
+// Root mutation type representing all entry points for modifying data in the API.
+type Mutation struct {
+}
+
 type Order struct {
 	ID            uint           `json:"id"`
 	Value         float64        `json:"value"`
@@ -90,6 +95,10 @@ type Product struct {
 	UpdatedAt   time.Time       `json:"updated_at"`
 }
 
+// Root query type representing all entry points into the API.
+type Query struct {
+}
+
 type ResetPasswordInput struct {
 	Token           string `json:"token"`
 	Password        string `json:"password"`
@@ -99,6 +108,10 @@ type ResetPasswordInput struct {
 type SignInInput struct {
 	Email    string `json:"email"`
 	Password string `json:"password"`
+}
+
+// Root subscription type representing all entry points for subscribing to real-time updates in the API.
+type Subscription struct {
 }
 
 type UpdateCategoryInput struct {
@@ -157,7 +170,7 @@ func (e BillingType) String() string {
 	return string(e)
 }
 
-func (e *BillingType) UnmarshalGQL(v interface{}) error {
+func (e *BillingType) UnmarshalGQL(v any) error {
 	str, ok := v.(string)
 	if !ok {
 		return fmt.Errorf("enums must be strings")
@@ -171,7 +184,21 @@ func (e *BillingType) UnmarshalGQL(v interface{}) error {
 }
 
 func (e BillingType) MarshalGQL(w io.Writer) {
-	fmt.Fprint(w, strconv.Quote(e.String()))
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *BillingType) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e BillingType) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }
 
 type PaymentStatus string
@@ -200,7 +227,7 @@ func (e PaymentStatus) String() string {
 	return string(e)
 }
 
-func (e *PaymentStatus) UnmarshalGQL(v interface{}) error {
+func (e *PaymentStatus) UnmarshalGQL(v any) error {
 	str, ok := v.(string)
 	if !ok {
 		return fmt.Errorf("enums must be strings")
@@ -214,7 +241,21 @@ func (e *PaymentStatus) UnmarshalGQL(v interface{}) error {
 }
 
 func (e PaymentStatus) MarshalGQL(w io.Writer) {
-	fmt.Fprint(w, strconv.Quote(e.String()))
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *PaymentStatus) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e PaymentStatus) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }
 
 type SortDirection string
@@ -241,7 +282,7 @@ func (e SortDirection) String() string {
 	return string(e)
 }
 
-func (e *SortDirection) UnmarshalGQL(v interface{}) error {
+func (e *SortDirection) UnmarshalGQL(v any) error {
 	str, ok := v.(string)
 	if !ok {
 		return fmt.Errorf("enums must be strings")
@@ -255,5 +296,19 @@ func (e *SortDirection) UnmarshalGQL(v interface{}) error {
 }
 
 func (e SortDirection) MarshalGQL(w io.Writer) {
-	fmt.Fprint(w, strconv.Quote(e.String()))
+	_, _ = fmt.Fprint(w, strconv.Quote(e.String()))
+}
+
+func (e *SortDirection) UnmarshalJSON(b []byte) error {
+	s, err := strconv.Unquote(string(b))
+	if err != nil {
+		return err
+	}
+	return e.UnmarshalGQL(s)
+}
+
+func (e SortDirection) MarshalJSON() ([]byte, error) {
+	var buf bytes.Buffer
+	e.MarshalGQL(&buf)
+	return buf.Bytes(), nil
 }
