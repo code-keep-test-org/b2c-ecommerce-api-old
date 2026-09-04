@@ -22,7 +22,6 @@ Thumbs.db
 
 # Ignore dependency directories
 /vendor/
-/go.sum
 
 # Ignore gqlgen generated files
 graphql/generated.go
