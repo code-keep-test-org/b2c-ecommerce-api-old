@@ -1,0 +1,76 @@
+================================================================
+CODE KEEP UPGRADE MANIFEST
+================================================================
+Repository: code-keep-test-org/b2c-ecommerce-api-old
+
+These upgrades were decided ONCE during detection (vulnerability-first
+targeting and semver-compatible safe targets). This file is the single
+authoritative upgrade list for this workspace.
+
+RULES:
+1. Work through every unchecked item below, top to bottom.
+2. Apply EXACTLY the listed target version. Never bump, downgrade, or
+   re-derive a version yourself — the decision is already made.
+3. Mark an item `[x]` ONLY after its manifest edit (and required code
+   changes) are in place in this workspace.
+4. If you lack knowledge about an update (breaking changes, migration
+   steps), first use the package_registry tool for that package, then
+   use the web_fetch tool on its release notes / changelog URL BEFORE
+   editing.
+5. NEVER add a <version> element to a Maven dependency that does not
+   already declare one. Dependencies without a version are managed by
+   the parent/BOM; pinning one artifact splits the managed family
+   across versions and breaks the build with linkage errors. Leave
+   such items unchecked — the platform skips them deliberately.
+
+CHECKLIST:
+----------------------------------------------------------------
+- [x] github.com/charmbracelet/log  0.3.0 -> 0.3.1
+      manifest: go.mod
+      ecosystem/language: go
+      reason: dependency_update (minor_update)
+      action: MINOR_UPGRADE
+      used_in_code: yes (2 call site(s))
+- [x] gorm.io/driver/postgres  1.5.4 -> 1.6.3
+      manifest: go.mod
+      ecosystem/language: go
+      reason: dependency_update (minor_update)
+      action: MINOR_UPGRADE
+      used_in_code: yes (1 call site(s))
+- [ ] github.com/jackc/pgx/v5  5.4.3 -> 5.11.0
+      manifest: go.mod
+      ecosystem/language: go
+      reason: vulnerability (GHSA-9jj7-4m8r-rfcm, GHSA-fqpg-rq76-99pq, GHSA-j88v-2chj-qfwx, GHSA-mrww-27vc-gghv, GHSA-xgrm-4fwx-7qm8, GO-2024-2567, GO-2024-2606, GO-2026-4771, GO-2026-4772, GO-2026-5004)
+      action: SAFE_PATCH_UPGRADE
+      used_in_code: no
+- [ ] github.com/magiconair/properties  1.8.7 -> 1.18.12
+      manifest: go.mod
+      ecosystem/language: go
+      reason: dependency_update (minor_update)
+      action: MINOR_UPGRADE
+      used_in_code: no
+- [ ] github.com/mattn/go-runewidth  0.0.15 -> 0.0.30
+      manifest: go.mod
+      ecosystem/language: go
+      reason: dependency_update (patch_update)
+      action: SAFE_PATCH_UPGRADE
+      used_in_code: no
+- [ ] go.uber.org/atomic  1.9.0 -> 1.12.0
+      manifest: go.mod
+      ecosystem/language: go
+      reason: dependency_update (minor_update)
+      action: MINOR_UPGRADE
+      used_in_code: no
+- [ ] golang.org/x/exp  0.0.0-20231006140011-7918f672742d -> 0.0.0-20260908205506-85c1c2202aba
+      manifest: go.mod
+      ecosystem/language: go
+      reason: dependency_update (minor_update)
+      action: MINOR_UPGRADE
+      used_in_code: no
+- [ ] github.com/bytedance/sonic  1.10.2 -> 1.15.4
+      manifest: go.mod
+      ecosystem/language: go
+      reason: dependency_update (minor_update)
+      action: MINOR_UPGRADE
+      used_in_code: no
+----------------------------------------------------------------
