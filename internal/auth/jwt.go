@@ -4,7 +4,7 @@ import (
 	"errors"
 	"time"
 
-	"github.com/dgrijalva/jwt-go"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/lucasshuan/b2c-ecommerce-api/configs"
 	"github.com/lucasshuan/b2c-ecommerce-api/internal/model"
 )
@@ -20,7 +20,7 @@ const (
 type Claims struct {
 	UserID     uint       `json:"userId"`
 	Permission Permission `json:"permission"`
-	jwt.StandardClaims
+	jwt.RegisteredClaims
 }
 
 func GetUserPermission(user model.User) Permission {
@@ -38,8 +38,8 @@ func GenerateToken(user model.User) (string, error) {
 	claims := &Claims{
 		UserID:     user.ID,
 		Permission: permission,
-		StandardClaims: jwt.StandardClaims{
-			ExpiresAt: expirationTime.Unix(),
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(expirationTime),
 		},
 	}
 
@@ -66,7 +66,7 @@ func ValidateToken(tokenString string, jwtSecret string) (*Claims, error) {
 		return nil, errors.New("unable to parse claims")
 	}
 
-	if claims.ExpiresAt < time.Now().Unix() {
+	if claims.ExpiresAt != nil && claims.ExpiresAt.Before(time.Now()) {
 		return nil, errors.New("jwt is expired")
 	}
 
