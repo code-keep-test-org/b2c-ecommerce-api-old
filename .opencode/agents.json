@@ -1,0 +1,88 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "orchestrator": {
+      "description": "Primary orchestrator managing all sub-agents, delegation, synthesis, and RL feedback",
+      "mode": "primary",
+      "model": "{env:ORCHESTRATOR_MODEL:-deepinfra/meta-llama/Meta-Llama-3.1-70B-Instruct}",
+      "prompt": "{file:./prompts/orchestrator.txt}",
+      "temperature": 0.2,
+      "steps": 20,
+      "permission": {
+        "task": {
+          "*": "allow"
+        },
+        "edit": "deny",
+        "bash": "ask"
+      }
+    },
+    "explorer": {
+      "description": "Fast read-only exploration of repository dependencies, manifests, and AST references",
+      "mode": "subagent",
+      "model": "{env:EXPLORER_MODEL:-deepinfra/meta-llama/Meta-Llama-3.1-8B-Instruct}",
+      "prompt": "{file:./prompts/explorer.txt}",
+      "temperature": 0.1,
+      "steps": 10,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "read": "allow",
+        "glob": "allow",
+        "grep": "allow",
+        "list": "allow"
+      }
+    },
+    "planner": {
+      "description": "Analyzes upgrade breaking changes and drafts step-by-step remediation plans",
+      "mode": "subagent",
+      "model": "{env:PLANNER_MODEL:-deepinfra/meta-llama/Meta-Llama-3.1-70B-Instruct}",
+      "prompt": "{file:./prompts/planner.txt}",
+      "temperature": 0.1,
+      "steps": 10,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "read": "allow"
+      }
+    },
+    "remediation-builder": {
+      "description": "Applies targeted code updates, manifest bumps, and API migrations in isolated workspace",
+      "mode": "subagent",
+      "model": "{env:REMEDIATION_MODEL:-deepinfra/meta-llama/Meta-Llama-3.1-70B-Instruct}",
+      "prompt": "{file:./prompts/remediation_builder.txt}",
+      "temperature": 0.2,
+      "steps": 15,
+      "permission": {
+        "edit": "allow",
+        "bash": "allow",
+        "read": "allow"
+      }
+    },
+    "code-reviewer": {
+      "description": "Reviews code diffs for quality, style conventions, test coverage, and regressions",
+      "mode": "subagent",
+      "model": "{env:REVIEWER_MODEL:-deepinfra/meta-llama/Meta-Llama-3.1-70B-Instruct}",
+      "prompt": "{file:./prompts/code_reviewer.txt}",
+      "temperature": 0.1,
+      "steps": 10,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "read": "allow"
+      }
+    },
+    "security-auditor": {
+      "description": "Audits CVEs, validates security constraints, and ensures tenant isolation",
+      "mode": "subagent",
+      "model": "{env:SECURITY_MODEL:-deepinfra/meta-llama/Meta-Llama-3.1-70B-Instruct}",
+      "prompt": "{file:./prompts/security_auditor.txt}",
+      "temperature": 0.1,
+      "steps": 10,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny",
+        "read": "allow"
+      }
+    }
+  }
+}
